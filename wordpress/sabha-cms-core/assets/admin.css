@@ -1,0 +1,96 @@
+.sabha-admin-wrap {
+  max-width: 1080px;
+}
+
+.sabha-card {
+  background: #ffffff;
+  border: 1px solid #e2d9c8;
+  border-top: 3px solid #9b1b1b;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.sabha-card h2 {
+  margin-top: 0;
+  color: #5a1313;
+  font-size: 16px;
+}
+
+.sabha-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sabha-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #2c211c;
+}
+
+.sabha-field input[type="text"],
+.sabha-field input[type="email"],
+.sabha-field input[type="url"],
+.sabha-field input[type="date"],
+.sabha-field input[type="number"],
+.sabha-field select,
+.sabha-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sabha-full {
+  grid-column: 1 / -1;
+}
+
+.sabha-media-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sabha-media-row input {
+  flex: 1;
+}
+
+.sabha-gallery-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.sabha-thumb {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #d49b35;
+}
+
+.sabha-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sabha-remove-thumb {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(26, 18, 15, 0.8);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 782px) {
+  .sabha-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,807 @@
+:root {
+  --kumkum: #8b1420;
+  --kumkum-deep: #6b0e17;
+  --bronze: #803b0b;
+  --bronze-dark: #2a150b;
+  --gold: #d99b26;
+  --cream-ring: #fde6b8;
+  --ivory: #fff9ec;
+  --ivory-warm: #faefd7;
+  --ink: #2a150b;
+  --muted: #6b4c35;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: "Lato", "Noto Sans Tamil", system-ui, sans-serif;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.taip-main {
+  flex: 1;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.35;
+}
+
+input, select, textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 0.96rem;
+}
+
+.taip-grid-2 > *,
+.taip-grid-3 > * {
+  min-width: 0;
+}
+
+.taip-lang-ta h1,
+.taip-lang-ta h2,
+.taip-lang-ta h3,
+.taip-lang-ta .taip-brand-title {
+  font-family: "Noto Serif Tamil", "Noto Sans Tamil", serif;
+}
+
+.taip-lang-en h1,
+.taip-lang-en h2,
+.taip-lang-en h3,
+.taip-lang-en .taip-brand-title {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.taip-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.taip-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 249, 236, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(217, 155, 38, 0.55);
+  box-shadow: 0 2px 10px rgba(42, 21, 11, 0.06);
+}
+
+.taip-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.taip-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+
+.taip-brand > span:last-child {
+  min-width: 0;
+}
+
+.taip-brand-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  background: var(--cream-ring);
+  flex-shrink: 0;
+}
+
+.taip-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.taip-brand-title {
+  display: block;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--kumkum);
+}
+
+.taip-brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--bronze);
+}
+
+.taip-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.taip-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: rgba(253, 230, 184, 0.55);
+  box-shadow: inset 0 1px 2px rgba(42, 21, 11, 0.08);
+  gap: 2px;
+}
+
+.taip-lang-seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bronze);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.taip-lang-seg:hover {
+  color: var(--kumkum);
+}
+
+.taip-lang-seg.is-active {
+  background: var(--kumkum);
+  color: var(--ivory);
+  box-shadow: 0 2px 6px rgba(139, 20, 32, 0.28);
+}
+
+.taip-mobile-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--kumkum);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.taip-nav-strip {
+  border-top: 1px solid rgba(217, 155, 38, 0.3);
+}
+
+.taip-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.taip-nav-link {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.taip-nav-link:hover {
+  background: rgba(253, 230, 184, 0.65);
+  color: var(--kumkum);
+}
+
+.taip-nav-link.is-active {
+  background: var(--kumkum);
+  color: var(--ivory);
+}
+
+.taip-mobile-drawer {
+  border-top: 1px solid rgba(217, 155, 38, 0.4);
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taip-mobile-drawer[hidden] {
+  display: none;
+}
+
+.taip-mobile-link {
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Hero & Page Banner */
+.taip-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bronze-dark);
+  color: var(--ivory);
+  border-bottom: 2px solid rgba(217, 155, 38, 0.7);
+}
+
+.taip-hero-nataraja {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 58%;
+  pointer-events: none;
+  opacity: 0.48;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 50%, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 60% 50%, black 30%, transparent 78%);
+}
+
+.taip-hero-nataraja img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.taip-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--bronze-dark) 0%, rgba(42, 21, 11, 0.86) 55%, transparent 100%);
+}
+
+.taip-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 72px 20px 36px;
+}
+
+.taip-hero-inner > * {
+  max-width: 760px;
+}
+
+.taip-hero h1 {
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  color: var(--cream-ring);
+  margin-bottom: 10px;
+}
+
+.taip-hero-subname {
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.taip-hero-quote {
+  border-left: 2px solid var(--gold);
+  padding-left: 18px;
+  margin-bottom: 26px;
+}
+
+.taip-hero-tagline {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.taip-hero-intro {
+  color: var(--ivory-warm);
+  margin: 0;
+}
+
+.taip-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.taip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.taip-btn:hover {
+  transform: translateY(-2px);
+}
+
+.taip-btn-primary {
+  background: var(--kumkum);
+  color: var(--ivory);
+  border: 1px solid rgba(217, 155, 38, 0.8);
+}
+
+.taip-btn-primary:hover {
+  background: var(--kumkum-deep);
+}
+
+.taip-btn-outline {
+  background: transparent;
+  color: var(--cream-ring);
+  border: 1px solid rgba(217, 155, 38, 0.75);
+}
+
+.taip-btn-outline:hover {
+  background: var(--gold);
+  color: var(--bronze-dark);
+}
+
+.taip-hero-frieze {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.taip-hero-frieze .taip-frieze-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(217, 155, 38, 0.35);
+  margin-bottom: 8px;
+}
+
+.taip-gopuram-svg-frieze {
+  width: 110px;
+  height: 92px;
+  opacity: 0.65;
+}
+
+/* Sections & Background Line Art */
+.taip-section {
+  position: relative;
+  overflow: hidden;
+  padding: 68px 0;
+}
+
+.taip-section-warm {
+  background: rgba(250, 239, 215, 0.72);
+  border-top: 1px solid rgba(217, 155, 38, 0.4);
+  border-bottom: 1px solid rgba(217, 155, 38, 0.4);
+}
+
+.taip-section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.taip-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--kumkum);
+  margin: 0 0 8px;
+}
+
+.taip-h2 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.taip-bg-mandala {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  color: rgba(217, 155, 38, 0.14);
+  pointer-events: none;
+}
+
+.taip-bg-mandala-tr {
+  right: -85px;
+  top: -30px;
+}
+
+.taip-bg-mandala-bl {
+  left: -85px;
+  bottom: -40px;
+}
+
+.taip-nataraja-point {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+
+/* Grids, Lists, Cards */
+.taip-split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.taip-photo-mat {
+  border: 1px solid rgba(217, 155, 38, 0.7);
+  background: #fff;
+  padding: 10px;
+}
+
+.taip-photo-mat img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.taip-list-box {
+  background: #fff;
+  border: 1px solid rgba(217, 155, 38, 0.55);
+  box-shadow: 0 2px 8px rgba(42, 21, 11, 0.04);
+}
+
+.taip-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(217, 155, 38, 0.3);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s ease;
+}
+
+.taip-list-row:last-child {
+  border-bottom: none;
+}
+
+.taip-list-row:hover {
+  background: var(--ivory);
+}
+
+.taip-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.taip-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.taip-card {
+  background: #fff;
+  border: 1px solid rgba(217, 155, 38, 0.55);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(42, 21, 11, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.taip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(42, 21, 11, 0.09);
+  border-color: var(--kumkum);
+}
+
+.taip-card-static:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(42, 21, 11, 0.04);
+  border-color: rgba(217, 155, 38, 0.55);
+}
+
+.taip-strength-card {
+  border-left: 4px solid var(--kumkum);
+  padding: 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+/* Filter Pills & Accordions */
+.taip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.taip-pill {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 155, 38, 0.55);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.taip-pill.is-active {
+  background: var(--kumkum);
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+
+.taip-accordion-btn {
+  width: 100%;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.taip-accordion-panel {
+  padding: 16px 24px 24px;
+  border-top: 1px solid rgba(217, 155, 38, 0.3);
+  background: rgba(255, 249, 236, 0.55);
+}
+
+/* Modal */
+.taip-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.taip-modal-backdrop[hidden] {
+  display: none;
+}
+
+.taip-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+}
+
+.taip-modal-head {
+  background: var(--bronze-dark);
+  color: var(--cream-ring);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Gopuram Divider & Footer */
+.taip-gopuram-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.taip-divider-line {
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: rgba(217, 155, 38, 0.45);
+}
+
+.taip-gopuram-svg-sm {
+  width: 90px;
+  height: 76px;
+}
+
+.taip-footer {
+  background: linear-gradient(180deg, var(--bronze-dark) 0%, #1d0e07 100%);
+  color: var(--cream-ring);
+  border-top: 4px solid var(--gold);
+  padding: 52px 0 28px;
+}
+
+.taip-footer-grid {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.taip-footer h4 {
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 16px;
+}
+
+.taip-footer a {
+  color: var(--ivory-warm);
+  text-decoration: none;
+}
+
+.taip-footer a:hover {
+  color: var(--gold);
+}
+
+.taip-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.taip-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.taip-chev {
+  color: var(--gold);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.taip-footer-link:hover .taip-chev {
+  transform: translateX(4px);
+}
+
+.taip-footer-logo {
+  width: 108px;
+  height: 108px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid rgba(217, 155, 38, 0.85);
+  background: var(--bronze-dark);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taip-footer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.taip-footer-bottom {
+  margin-top: 40px;
+  padding: 24px 0 4px;
+  border-top: 1px solid rgba(217, 155, 38, 0.28);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: #dfc89d;
+}
+
+.taip-footer-bottom-right {
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .taip-nav-strip {
+    display: none;
+  }
+  .taip-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .taip-split,
+  .taip-grid-3,
+  .taip-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .taip-footer-bottom {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .taip-footer-bottom-right {
+    text-align: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .taip-header-top {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .taip-brand {
+    display: contents;
+  }
+  .taip-brand-logo {
+    order: 1;
+    width: 42px;
+    height: 42px;
+  }
+  .taip-header-actions {
+    order: 2;
+    margin-left: auto;
+  }
+  .taip-brand-text {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid rgba(217, 155, 38, 0.25);
+  }
+  .taip-brand-title {
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+  .taip-brand-sub {
+    display: none;
+  }
+  .taip-lang-seg {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  .taip-mobile-toggle {
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
+  }
+  .taip-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .taip-footer-lockup {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  .taip-footer-logo {
+    width: 84px;
+    height: 84px;
+  }
+  .taip-hero-nataraja {
+    width: 100%;
+    opacity: 0.28;
+  }
+}

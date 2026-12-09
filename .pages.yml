@@ -1,0 +1,178 @@
+media:
+  input: docs/assets/uploads
+  output: assets/uploads
+
+content:
+  - name: news
+    label: News & Updates
+    type: collection
+    path: content/news
+    format: json
+    filename: "{fields.date}-{fields.title_en}.json"
+    view:
+      fields: [title_en, title_ta, date]
+      primary: title_en
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title_ta
+        label: Title (Tamil / தமிழ் தலைப்பு)
+        type: string
+        required: true
+      - name: title_en
+        label: Title (English)
+        type: string
+        required: true
+      - name: date
+        label: Event / Notice Date
+        type: date
+        required: true
+      - name: featured_image
+        label: Featured Image (Square / Poster)
+        type: image
+      - name: desc_ta
+        label: Description (Tamil)
+        type: text
+        required: true
+      - name: desc_en
+        label: Description (English)
+        type: text
+        required: true
+      - name: gallery_images
+        label: Additional Clipping / Event Photos
+        type: image
+        list: true
+      - name: video_url
+        label: Embedded Video URL (YouTube, Vimeo, or MP4)
+        type: string
+      - name: pdf_url
+        label: PDF Attachment (Optional)
+        type: file
+
+  - name: courses
+    label: Courses
+    type: collection
+    path: content/courses
+    format: json
+    view:
+      fields: [title_en, title_ta, order]
+      primary: title_en
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Display Order
+        type: number
+        default: 1
+      - name: title_ta
+        label: Course Title (Tamil)
+        type: string
+        required: true
+      - name: title_en
+        label: Course Title (English)
+        type: string
+        required: true
+      - name: desc_ta
+        label: Description (Tamil)
+        type: text
+      - name: desc_en
+        label: Description (English)
+        type: text
+      - name: syllabus_ta
+        label: Syllabus (Tamil — use [Grade Name] / Practical: / Theory:)
+        type: text
+      - name: syllabus_en
+        label: Syllabus (English — use [Grade Name] / Practical: / Theory:)
+        type: text
+
+  - name: faculty
+    label: Faculty
+    type: collection
+    path: content/faculty
+    format: json
+    view:
+      fields: [name_en, discipline, role_en]
+      primary: name_en
+    fields:
+      - name: name_ta
+        label: Name (Tamil)
+        type: string
+        required: true
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+      - name: discipline
+        label: Art Discipline
+        type: string
+      - name: role_ta
+        label: Role (Tamil)
+        type: string
+      - name: role_en
+        label: Role (English)
+        type: string
+      - name: photo
+        label: Portrait Photo
+        type: image
+      - name: bio_ta
+        label: Biography (Tamil)
+        type: text
+      - name: bio_en
+        label: Biography (English)
+        type: text
+
+  - name: settings
+    label: Site Settings
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - name: name_ta
+        label: Institution Name (Tamil)
+        type: string
+      - name: name_en
+        label: Institution Name (English)
+        type: string
+      - name: tagline_ta
+        label: Tagline (Tamil)
+        type: string
+      - name: tagline_en
+        label: Tagline (English)
+        type: string
+      - name: md_ta
+        label: Managing Director (Tamil)
+        type: string
+      - name: md_en
+        label: Managing Director (English)
+        type: string
+      - name: phone
+        label: Phone Number
+        type: string
+      - name: whatsapp
+        label: WhatsApp Number
+        type: string
+      - name: addr_ta
+        label: Address (Tamil)
+        type: string
+      - name: addr_en
+        label: Address (English)
+        type: string
+      - name: site_url
+        label: Live Site URL (for SEO & Sitemap)
+        type: string
+      - name: guru_1_brief_ta
+        label: 1st Pattam Brief (Tamil)
+        type: text
+      - name: guru_1_brief_en
+        label: 1st Pattam Brief (English)
+        type: text
+      - name: guru_24_brief_ta
+        label: 24th Pattam Brief (Tamil)
+        type: text
+      - name: guru_24_brief_en
+        label: 24th Pattam Brief (English)
+        type: text

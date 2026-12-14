@@ -722,8 +722,156 @@ input, select, textarea {
   text-align: right;
 }
 
+/* DsignSprint-inspired Rhythm in Kumkum / Gold / Bronze */
+.taip-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.taip-stat-card {
+  background: #fff;
+  border: 1px solid rgba(217, 155, 38, 0.45);
+  border-top: 3px solid var(--kumkum);
+  border-radius: 14px;
+  padding: 22px 20px;
+}
+
+.taip-stat-num {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--kumkum);
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.taip-stat-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--bronze);
+  margin: 0;
+}
+
+.taip-dark-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bronze-dark) 0%, #1d0e07 100%);
+  color: var(--ivory);
+  padding: 64px 0;
+}
+
+.taip-dark-band .taip-eyebrow {
+  color: var(--gold);
+}
+
+.taip-dark-band .taip-h2 {
+  color: var(--cream-ring);
+}
+
+.taip-ticker-wrap {
+  overflow: hidden;
+  border-top: 1px solid rgba(217, 155, 38, 0.35);
+  border-bottom: 1px solid rgba(217, 155, 38, 0.35);
+  background: rgba(139, 20, 32, 0.22);
+  padding: 14px 0;
+  margin-bottom: 44px;
+}
+
+.taip-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: taipTicker 28s linear infinite;
+}
+
+.taip-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream-ring);
+  white-space: nowrap;
+}
+
+.taip-ticker-dot {
+  color: var(--gold);
+}
+
+@keyframes taipTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.taip-num-card {
+  background: #fff;
+  border: 1px solid rgba(217, 155, 38, 0.5);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.taip-num-head {
+  background: var(--bronze-dark);
+  color: var(--gold);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.taip-dark-card {
+  background: rgba(255, 249, 236, 0.06);
+  border: 1px solid rgba(217, 155, 38, 0.38);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.taip-prefooter {
+  background: linear-gradient(135deg, var(--kumkum-deep) 0%, var(--bronze-dark) 100%);
+  color: var(--ivory);
+  text-align: center;
+  padding: 64px 20px;
+  border-top: 2px solid rgba(217, 155, 38, 0.5);
+}
+
+.taip-wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--kumkum);
+  color: var(--ivory);
+  border: 1.5px solid var(--gold);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(42, 21, 11, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.taip-wa-float:hover {
+  transform: translateY(-2px);
+  background: var(--kumkum-deep);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
+  .taip-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .taip-nav-strip {
     display: none;
   }
@@ -789,7 +937,8 @@ input, select, textarea {
     height: 34px;
     font-size: 1.05rem;
   }
-  .taip-grid-2 {
+  .taip-grid-2,
+  .taip-stats-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .taip-footer-lockup {

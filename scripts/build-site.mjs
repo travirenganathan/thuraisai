@@ -307,6 +307,9 @@ ${bodyHtml}
   </div>
 </footer>
 <script src="${prefix}assets/theme/js/theme.js"></script>
+<a href="https://wa.me/91${esc(settings.whatsapp)}" target="_blank" rel="noreferrer" class="taip-wa-float" aria-label="WhatsApp Enquiry">
+  <span>WhatsApp: ${esc(settings.whatsapp)}</span>
+</a>
 </body>
 </html>`;
 }
@@ -351,7 +354,7 @@ function build() {
       ["அனுபவம் வாய்ந்த ஆசிரியர்கள்", "Experienced teachers"],
       ["முறையான பாடத்திட்டம், தேர்வுகள் மற்றும் சான்றிதழ்கள்", "Systematic syllabus, examinations and certificates"],
       ["ஆரம்ப நிலை முதல் உயர் நிலை வரை தனிப்பட்ட வழிகாட்டுதல்", "Personal guidance from beginner to advanced level"],
-    ].map((s) => `<div class="taip-card" style="padding:26px;border-top:4px solid var(--kumkum);display:flex;flex-direction:column;gap:14px;">${natarajaPoint(pHome, 40)}<h3 style="font-size:1.06rem;line-height:1.5;color:var(--ink);margin:0;">${esc(isTa ? s[0] : s[1])}</h3></div>`).join("");
+    ].map((s, idx) => `<div class="taip-num-card"><div class="taip-num-head"><span>0${idx + 1}</span>${natarajaPoint(pHome, 26)}</div><div style="padding:22px;"><h3 style="font-size:1.06rem;line-height:1.55;color:var(--ink);margin:0;">${esc(isTa ? s[0] : s[1])}</h3></div></div>`).join("");
 
     const achievements = [
       ["200-க்கும் மேற்பட்ட உலக சாதனை நிகழ்வுகள்", "More than 200 World Record Events"],
@@ -359,7 +362,22 @@ function build() {
       ["தனித்திறன் போட்டிகள்", "Individual Talent Competitions"],
       ["தொலைக்காட்சி நிகழ்ச்சிகள்", "Television Programmes"],
       ["திருக்கோவில் திருவிழாக்களில் மாணவர்கள் தங்கள் திறமைகளை வெளிப்படுத்தும் வாய்ப்புகள்", "Opportunities for students to showcase their talents during temple festivals"],
-    ].map((a) => `<div class="taip-card" style="padding:24px;border-top:4px solid var(--gold);display:flex;align-items:flex-start;gap:14px;">${natarajaPoint(pHome, 34)}<p style="margin:0;font-size:0.98rem;font-weight:600;line-height:1.65;color:var(--ink);">${esc(isTa ? a[0] : a[1])}</p></div>`).join("");
+    ].map((a) => `<div class="taip-dark-card">${natarajaPoint(pHome, 34)}<p style="margin:0;font-size:0.98rem;font-weight:600;line-height:1.65;color:var(--cream-ring);">${esc(isTa ? a[0] : a[1])}</p></div>`).join("");
+
+    const tickerArts = (isTa
+      ? ["தேவாரம்", "பரதம்", "பாட்டு", "ஓவியம்", "யோகா", "சிலம்பம்", "நாட்டுப்புறக் கலைகள்"]
+      : ["Thevaram", "Bharatham", "Paattu", "Oviyam", "Yoga", "Silambam", "Nattupura Kalaigal"]
+    );
+    const tickerHtml = [...tickerArts, ...tickerArts]
+      .map((item) => `<span class="taip-ticker-item"><span>${esc(item)}</span><span class="taip-ticker-dot">&bull;</span></span>`)
+      .join("");
+
+    const statsHtml = [
+      ["200+", isTa ? "உலக சாதனை நிகழ்வுகள்" : "World Record Events"],
+      ["7", isTa ? "பாரம்பரிய கலைப் பிரிவுகள்" : "Classical Art Forms"],
+      ["2016", isTa ? "நிறுவப்பட்ட பாரம்பரியம்" : "Established Heritage"],
+      ["24", isTa ? "ஆதீன குரு பரம்பரை" : "Adheenam Guru Parampara"],
+    ].map(([num, lbl]) => `<div class="taip-stat-card"><p class="taip-stat-num">${esc(num)}</p><p class="taip-stat-label">${esc(lbl)}</p></div>`).join("");
 
     const facultyCards = faculty.slice(0, 3).map((f) => {
       const fn = isTa ? f.name_ta : f.name_en;
@@ -392,6 +410,9 @@ function build() {
   </div>
   <div class="taip-hero-frieze" aria-hidden="true"><span class="taip-frieze-line"></span>${gopuramSvg("#D99B26", "#FDE6B8", "#2A150B", "taip-gopuram-svg-frieze")}<span class="taip-frieze-line"></span></div>
 </section>
+<section class="taip-section" style="padding:40px 0;">
+  <div class="taip-container"><div class="taip-stats-grid">${statsHtml}</div></div>
+</section>
 <section class="taip-section taip-section-warm">
   ${mandalaSvg("taip-bg-mandala taip-bg-mandala-bl")}
   <div class="taip-container taip-section-inner">
@@ -417,12 +438,13 @@ function build() {
     </div>
   </div>
 </section>
-<section class="taip-section taip-section-warm">
-  ${mandalaSvg("taip-bg-mandala taip-bg-mandala-bl")}
-  <div class="taip-container taip-section-inner"><p class="taip-eyebrow">${isTa ? "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்?" : "Why Choose Us?"}</p><h2 class="taip-h2" style="margin-bottom:28px;">${isTa ? "நிறுவனத்தின் தனித்துவச் சிறப்புகள்" : "Our Four Institutional Strengths"}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">${strengths}</div></div>
+<section class="taip-dark-band">
+  <div class="taip-ticker-wrap" aria-hidden="true"><div class="taip-ticker-track">${tickerHtml}</div></div>
+  <div class="taip-container taip-section-inner"><p class="taip-eyebrow">${isTa ? "எங்கள் சாதனைகள்" : "Our Achievements"}</p><h2 class="taip-h2" style="margin-bottom:28px;">${isTa ? "கலைப் பயணத்தில் முக்கிய நிகழ்வுகள்" : "Institutional Milestones"}</h2><div class="taip-grid-3">${achievements}</div></div>
 </section>
 <section class="taip-section">
-  <div class="taip-container taip-section-inner"><p class="taip-eyebrow">${isTa ? "எங்கள் சாதனைகள்" : "Our Achievements"}</p><h2 class="taip-h2" style="margin-bottom:28px;">${isTa ? "கலைப் பயணத்தில் முக்கிய நிகழ்வுகள்" : "Institutional Milestones"}</h2><div class="taip-grid-3">${achievements}</div></div>
+  ${mandalaSvg("taip-bg-mandala taip-bg-mandala-bl")}
+  <div class="taip-container taip-section-inner"><p class="taip-eyebrow">${isTa ? "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்?" : "Why Choose Us?"}</p><h2 class="taip-h2" style="margin-bottom:28px;">${isTa ? "நிறுவனத்தின் தனித்துவச் சிறப்புகள்" : "Our Four Institutional Strengths"}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">${strengths}</div></div>
 </section>
 <section class="taip-section taip-section-warm">
   <div class="taip-container taip-section-inner">
@@ -431,6 +453,13 @@ function build() {
       <a href="${pHome}${routeToOut("/faculty/", lang)}" style="color:var(--kumkum);font-weight:700;text-decoration:none;">${isTa ? "அனைத்து ஆசிரியர்களும் &rarr;" : "View All Faculty &rarr;"}</a>
     </div>
     <div class="taip-grid-3">${facultyCards}</div>
+  </div>
+</section>
+<section class="taip-prefooter">
+  <div class="taip-container" style="max-width:780px;">
+    <p class="taip-eyebrow" style="color:var(--gold);margin-bottom:10px;">${esc(isTa ? settings.tagline_ta : settings.tagline_en)}</p>
+    <h2 class="taip-h2" style="color:var(--cream-ring);font-size:clamp(1.7rem,3.6vw,2.6rem);margin-bottom:18px;">${isTa ? "பாரம்பரியக் கலைப் பயணத்தை இன்றே தொடங்குங்கள்" : "Begin Your Classical Arts Journey Today"}</h2>
+    <a href="${pHome}${routeToOut("/contact/", lang)}" class="taip-btn taip-btn-primary">${isTa ? "சேர்க்கைக்கு தொடர்பு கொள்ளவும் &rarr;" : "Contact for Admission &rarr;"}</a>
   </div>
 </section>
 <div class="taip-modal-backdrop" id="taip-faculty-modal" hidden><div class="taip-modal"><div class="taip-modal-head"><span id="taip-modal-role" style="font-size:0.8rem;font-weight:700;color:var(--gold);"></span><button type="button" id="taip-modal-close" style="background:none;border:none;color:var(--cream-ring);font-size:1.3rem;cursor:pointer;">&times;</button></div><div style="padding:26px;"><h3 id="taip-modal-name" style="color:var(--kumkum);font-size:1.25rem;margin-bottom:6px;"></h3><p id="taip-modal-disc" style="color:var(--bronze);font-weight:700;font-size:0.9rem;margin:0 0 12px;"></p><p id="taip-modal-bio" style="border-top:1px solid rgba(217,155,38,0.35);padding-top:12px;margin:0;"></p></div></div></div>`,

@@ -4570,3 +4570,26 @@ body {
   flex: initial !important;
   scroll-snap-align: none !important;
 }
+
+/* Static Grid for Course Marquee (No Horizontal Scroll/Animation) */
+.course-marquee {
+  overflow: visible !important;
+}
+
+.course-track {
+  display: block !important;
+  width: 100% !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.course-group {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+  gap: 22px !important;
+  width: 100% !important;
+}
+
+.course-group + .course-group {
+  display: none !important;
+}

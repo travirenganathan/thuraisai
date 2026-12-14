@@ -4555,3 +4555,18 @@ body {
   background: rgba(255, 249, 236, 0.4);
   display: block;
 }
+
+/* Static Grid for Courses (No Horizontal Scroll) */
+.courses .course-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+  overflow: visible !important;
+  scroll-snap-type: none !important;
+  padding-bottom: 0 !important;
+}
+
+.courses .course-card {
+  flex: initial !important;
+  scroll-snap-align: none !important;
+}

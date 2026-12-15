@@ -4593,3 +4593,22 @@ body {
 .course-group + .course-group {
   display: none !important;
 }
+
+/* Clean Static Courses Grid: 3-col on Laptop, 2-col on Tablet, 1-col on Mobile */
+.course-static-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 1024px) {
+  .course-static-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .course-static-grid {
+    grid-template-columns: 1fr;
+  }
+}

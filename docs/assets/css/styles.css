@@ -4599,6 +4599,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  margin-top: 28px;
 }
 
 @media (max-width: 1024px) {
@@ -4630,64 +4631,4 @@ body {
   background: #6b0e17 !important;
   color: #fff9ec !important;
   transform: translateY(-1px);
-}
-
-/* Complete Course Card Redesign */
-.course-static-grid .course-card {
-  padding: 0 !important;
-  overflow: hidden;
-  background: #fffdf8 !important;
-  border: 1.5px solid rgba(217, 155, 38, 0.48) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 6px 20px rgba(42, 21, 11, 0.06) !important;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.course-static-grid .course-card:hover {
-  transform: translateY(-5px);
-  border-color: #8b1420 !important;
-  box-shadow: 0 14px 30px rgba(139, 20, 32, 0.14) !important;
-}
-
-.course-static-grid .course-media {
-  min-height: 148px;
-  border-radius: 0 !important;
-  border-bottom: 2px solid rgba(217, 155, 38, 0.65);
-}
-
-.course-static-grid .course-body {
-  padding: 22px 22px 24px !important;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.course-static-grid .course-body h3 {
-  margin: 4px 0 10px;
-  font-size: 1.25rem;
-  color: #2b1705;
-}
-
-.course-static-grid .course-body > p:not(.course-kicker) {
-  flex: 1;
-  margin: 0 0 16px;
-  font-size: 0.94rem;
-  line-height: 1.65;
-}
-
-.course-static-grid .course-chips {
-  margin: 0 0 18px !important;
-  gap: 8px;
-}
-
-.course-static-grid .course-chips li {
-  background: rgba(253, 230, 184, 0.55);
-  border: 1px solid rgba(217, 155, 38, 0.5);
-  color: #5a3412;
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
 }
